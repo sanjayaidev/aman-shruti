@@ -3,7 +3,6 @@
 // If the database is unreachable the page is still served, with the defaults written in invite.html.
 const fs = require('fs');
 const path = require('path');
-const { prisma, ensureTable } = require('./_db');
 
 const DEFAULT_IMAGE = 'assets/share.jpg';
 
@@ -62,6 +61,8 @@ module.exports = async (req, res) => {
 
   let cfg = null;
   try {
+    // loaded here, not at the top, so a database/Prisma problem can never stop the page being served
+    const { prisma, ensureTable } = require('./_db');
     await ensureTable();
     const row = await prisma.asConfig.findUnique({ where: { id: 1 } });
     cfg = row && row.data;
@@ -99,9 +100,7 @@ module.exports = async (req, res) => {
     html = setMeta(html, 'property', 'og:image', img);
     html = setMeta(html, 'name', 'twitter:image', img);
   }
-  if (origin) {
-    html = html.replace(/(<meta property="og:type"[^>]*>)/, (m) => m + '\n<meta property="og:url" content="' + esc(origin + '/') + '">');
-  }
+  if (origin) html = setMeta(html, 'property', 'og:url', origin + '/');
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=30, stale-while-revalidate=300');
