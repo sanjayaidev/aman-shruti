@@ -164,6 +164,7 @@ body.in .hero>.spark{animation:tw var(--t) ease-in-out infinite}
 .divider{animation:hue 3.5s linear infinite}
 #story{background:radial-gradient(circle at 50% 0,#ffe27a,transparent 62%)}
 .arch{border:4px solid var(--gold);animation:halo 3s ease-in-out infinite}
+.arch.ph{background:linear-gradient(160deg,#fff3d6,#f6d9a6);box-sizing:border-box}
 .q{color:var(--rust)}
 .sfam{background:linear-gradient(180deg,transparent,#ffd1e4 50%,transparent)}
 .fc{background:linear-gradient(145deg,#fff,#ffe9a0);border:2px solid var(--gold);box-shadow:0 10px 26px rgba(193,18,31,.16);transition:box-shadow .3s}
@@ -256,7 +257,7 @@ function render(C){
   (T(H.invite)?'<div class="inv">'+esc(H.invite)+'</div>':'')+(dts.length?'<div class="dates">'+dts.map(esc).join(' <i>✦</i> ')+'</div>':'')+(T(H.venue)?'<div class="ven">'+esc(H.venue)+'</div>':'')+
   (cd?'<div class="count" aria-label="Countdown"><div><b id="d">--</b><span>Days</span></div><div><b id="h">--</b><span>Hours</span></div><div><b id="m">--</b><span>Mins</span></div><div><b id="s">--</b><span>Secs</span></div></div>':'')+
   '<a class="scroll" href="#story">'+esc(H.scroll||'Scroll to explore ↓')+'</a></header>';
- var story=ok(S)&&T(S.image)?'<section id="story"><div class="wrap">'+(T(S.heading)?'<h2 class="serif">'+esc(S.heading)+'</h2>':'')+'<img class="arch" src="'+esc(S.image)+'" alt="'+esc(H.name1+' and '+H.name2)+'">'+(T(S.quote)?'<p class="q">'+esc(S.quote)+'</p>':'')+(T(S.by)?'<p class="by">'+esc(S.by)+'</p>':'')+'</div></section>':'';
+ var story=ok(S)&&(T(S.image)||T(S.heading)||T(S.quote))?'<section id="story"><div class="wrap">'+(T(S.heading)?'<h2 class="serif">'+esc(S.heading)+'</h2>':'')+(T(S.image)?'<img class="arch" src="'+esc(S.image)+'" alt="'+esc(H.name1+' and '+H.name2)+'">':'<div class="arch ph" role="img" aria-label="Photo coming soon"></div>')+(T(S.quote)?'<p class="q">'+esc(S.quote)+'</p>':'')+(T(S.by)?'<p class="by">'+esc(S.by)+'</p>':'')+'</div></section>':'';
  var imgs=(G.images||[]).filter(function(g){return g&&T(g.src)}),one=G.single&&T(G.single.image)?G.single:null;
  var gal=ok(G)&&(imgs.length||one)?'<section class="pano"><div class="wrap">'+hd(G)+'</div>'+(imgs.length?'<div class="panoscroll" tabindex="0" aria-label="Photo gallery, swipe sideways">'+imgs.map(function(g){return'<figure class="pi"><img src="'+esc(g.src)+'" alt="'+esc(g.alt||'')+'" loading="lazy"></figure>'}).join('')+'</div>':'')+(one?'<div class="wrap"><img class="pano1" src="'+esc(one.image)+'" alt="'+esc(one.caption||'')+'" loading="lazy">'+(T(one.caption)?'<p class="pcap serif">'+esc(one.caption)+'</p>':'')+'</div>':'')+'</section>':'';
  var fcs=[FM.bride,FM.groom].filter(function(f){return f&&lines(f.parents).length});
