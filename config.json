@@ -86,6 +86,7 @@
     "label": "28 & 29 January 2027",
     "heading": "Celebrations",
     "dressTitle": "What to wear",
+    "showDress": false,
     "days": [
       {
         "show": true,

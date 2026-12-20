@@ -145,7 +145,7 @@ function build(){
  h+=sec('gallery','Photo gallery (sliding)','Sliding photo strip. Choose how many slides you have.',null,gb);
  var fm=function(k,t){return '<div class="sb"><b>'+t+'</b>'+inp('families.'+k+'.title','Card title')+inp('families.'+k+'.name','Name')+inp('families.'+k+'.relation','Relation (e.g. Son of)')+inp('families.'+k+'.parents','Parents',{t:'lines'})+'</div>'};
  h+=sec('families','Families','Needs at least one parents’ list to appear.','families.show',inp('families.label','Small label')+inp('families.heading','Heading')+fm('bride','Bride’s family')+fm('groom','Groom’s family'));
- var eb=inp('events.label','Small label')+inp('events.heading','Heading')+inp('events.dressTitle','Heading for outfit suggestions');
+ var eb='<label class="ck"><input type="checkbox" data-p="events.showDress" data-t="bool"'+(get(C,'events.showDress')===true?' checked':'')+'> Show the “What to wear” outfit suggestions on each event (hidden by default)</label>'+inp('events.label','Small label')+inp('events.heading','Heading')+inp('events.dressTitle','Heading for outfit suggestions');
  ((C.events=C.events||{}).days=C.events.days||[]).forEach(function(d,i){var dp='events.days.'+i;
   eb+='<div class="sb"><div class="top"><b>Day '+(i+1)+'</b>'+btn('delDay',i,null,'Remove day','x')+'</div>'+chk(dp+'.show','Show this day')+inp(dp+'.date','Date heading',{ph:'Thursday, 28th January 2027'});
   (d.items=d.items||[]).forEach(function(e,j){var p=dp+'.items.'+j;
