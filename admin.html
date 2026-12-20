@@ -122,7 +122,7 @@ function btn(act,a,b,l,c){return '<button type="button" class="'+(c||'alt sm')+'
 /* ---- is each section currently visible on the invitation? ---- */
 var L=function(a){return(a||[]).filter(function(x){return String(x||'').trim()})};
 var HAS={
- story:function(){return C.story&&C.story.image},
+ story:function(){var s=C.story||{};return s.image||s.heading||s.quote},
  gallery:function(){var g=C.gallery||{};return L((g.images||[]).map(function(i){return i&&i.src})).length||(g.single&&g.single.image)},
  families:function(){var f=C.families||{};return[f.bride,f.groom].some(function(x){return x&&L(x.parents).length})},
  events:function(){return((C.events||{}).days||[]).some(function(d){return d.show!==false&&(d.items||[]).some(function(e){return e.show!==false&&e.title})})},
@@ -146,7 +146,7 @@ function build(){
   inp('hero.name1','First name')+inp('hero.name2','Second name')+inp('hero.tagline','Tagline')+inp('hero.invite','Invite line')+
   inp('hero.dates','Dates (shown at the top)',{t:'lines',ph:'28th January 2027\n29th January 2027'})+inp('hero.venue','Venue line (optional)')+
   inp('hero.countdownTo','Countdown to (India time)',{t:'dt',h:'Leave empty to hide the countdown.'})+inp('hero.image','Hero background photo (optional)',{t:'img',h:'Empty = plain maroon background.'}));
- h+=sec('story','Our story (couple photo)','Needs a couple photo to appear.','story.show',
+ h+=sec('story','Our story (couple photo)','Shows with a heading, quote or photo. Without a photo, a placeholder frame is shown.','story.show',
   inp('story.heading','Heading')+inp('story.image','Couple photo',{t:'img'})+inp('story.quote','Quote',{t:'area'})+inp('story.by','Signed by'));
  var n=g.images.length,gb=chk('gallery.show','Show this section on the invitation')+inp('gallery.label','Small label')+inp('gallery.heading','Heading')+
   '<div class="cnt"><b>Number of slides</b>'+btn('slides',-1,null,'−','alt')+'<input id="slN" type="number" min="0" max="20" value="'+n+'">'+btn('slides',1,null,'+','alt')+'</div><small style="color:var(--soft)">Set how many sliding photos you want. Set 0 (or untick Show) to hide the slider.</small>';
