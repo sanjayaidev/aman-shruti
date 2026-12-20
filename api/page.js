@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const { prisma, ensureTable } = require('./_db');
 
-const DEFAULT_IMAGE = 'assets/thumbnail.jpg';
+const DEFAULT_IMAGE = 'assets/share.jpg';
 
 let tpl = null;
 function template() {
