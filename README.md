@@ -1,6 +1,6 @@
 # Aman & Shruti: wedding invitation
 
-Static page (`index.html`) plus a live admin (`admin.html`). Changes made in the admin are saved to Postgres
+Static page (`invite.html`, served at `/`) plus a live admin (`admin.html`). Changes made in the admin are saved to Postgres
 through Prisma and appear on the invitation within about 10 seconds. No repo commit or redeploy is needed.
 
 ## How it works
@@ -17,3 +17,8 @@ through Prisma and appear on the invitation within about 10 seconds. No repo com
 | `AS_ADMIN_PASSWORD` | **Required.** Password you type on `/admin.html` to unlock live saving |
 
 After adding `AS_ADMIN_PASSWORD`, redeploy once so the API sees it.
+
+## Sharing preview
+`/` is served by `api/page.js` (see `vercel.json`), which fills the WhatsApp / social link-preview tags from the admin's
+"Sharing preview" section (image link, title, text). Chat apps don't run JavaScript, so this must happen on the server.
+If the database is down the page is still served with the defaults. The page template is `invite.html`.

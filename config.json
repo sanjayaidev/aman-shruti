@@ -2,6 +2,11 @@
   "meta": {
     "title": "Aman & Shruti — You’re Invited 🙏"
   },
+  "share": {
+    "image": "",
+    "title": "",
+    "description": ""
+  },
   "theme": {
     "rust": "#c1121f",
     "gold": "#f2a900",

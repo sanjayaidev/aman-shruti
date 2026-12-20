@@ -132,6 +132,10 @@ function build(){
  var h='';
  h+=sec('cover','Cover &amp; title','First screen guests see, and the browser tab title.',null,
   inp('meta.title','Page title')+inp('gate.image','Cover image (Ganesh ji)',{t:'img'})+inp('gate.prompt','Cover button text'));
+ h+=sec('share','Sharing preview (WhatsApp / social)','The picture, title and text shown when the invitation link is shared in chats.',null,
+  inp('share.image','Thumbnail image link',{t:'img',h:'Paste a direct image link (e.g. https://i.ibb.co/…/photo.jpg). Best: landscape 1200×630, under 300 KB. Leave empty to use the default thumbnail.'})+
+  inp('share.title','Preview title',{h:'Empty = the page title.'})+inp('share.description','Preview text',{t:'area',h:'Empty = the default description.'})+
+  '<p class="h">Chat apps remember previews for a while, so a change can take time to show for a link that was shared before. Facebook’s Sharing Debugger can refresh it.</p>');
  h+=sec('hero','Names, dates &amp; countdown','Top of the invitation. Always visible.',null,
   inp('hero.name1','First name')+inp('hero.name2','Second name')+inp('hero.tagline','Tagline')+inp('hero.invite','Invite line')+
   inp('hero.dates','Dates (shown at the top)',{t:'lines',ph:'28th January 2027\n29th January 2027'})+inp('hero.venue','Venue line (optional)')+
