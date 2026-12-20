@@ -1,0 +1,21 @@
+// All tables for this project are prefixed with `as_`.
+// The table is created automatically on first API call (CREATE TABLE IF NOT EXISTS in api/_db.js),
+// so no `prisma db push` / migration is needed and no other table in your database is touched.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  // The API passes the real URL at runtime (WEDDING_POSTGRES_URL, falling back to WEDDING_DATABASE_URL_POOLED).
+  url      = env("WEDDING_POSTGRES_URL")
+}
+
+model AsConfig {
+  id        Int      @id @default(1)
+  data      Json
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("as_config")
+}

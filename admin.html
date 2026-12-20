@@ -52,43 +52,33 @@ button.sm{padding:7px 13px;font-size:13px}
 textarea.s{min-height:70px;font-family:inherit;font-size:15px}
 select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:15px system-ui;background:#fff}
 .note{background:#fff8e1;border:1px solid #f0d58a;border-radius:10px;padding:10px 12px;font-size:13px;color:#6b5200;margin:0 0 14px}
+#live{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding:10px 14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+#live .lrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:760px;margin:0 auto}
+#live .lrow+.lrow{margin-top:8px}
+#live .lrow a{margin-left:auto;font-size:13px}
+#live input[type=password]{flex:1 1 180px;width:auto}
+#live .rem{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:400;margin:0}
+#live .rem input{width:auto}
+#ldot{width:10px;height:10px;border-radius:50%;background:#c0392b;flex:none}
+#live.on #ldot{background:#2e9d57}#live.busy #ldot{background:#e0a100}
+#live.on #lform input[type=password],#live.on #bUnlock,#live.on .rem{display:none}
 </style>
 </head>
 <body>
-<header><h1>Invitation Admin · Aman & Shruti</h1><p>Edit every detail. Sections with no details stay hidden automatically.</p></header>
+<header><h1>Invitation Admin · Aman & Shruti</h1><p>Every change goes live on the invitation automatically.</p></header>
+<div id="live" class="locked">
+  <div class="lrow"><span id="ldot"></span><b id="lst">Locked: enter the admin password to go live</b><a href="index.html" target="_blank" rel="noopener">Open invitation ↗</a></div>
+  <form id="lform" class="lrow" autocomplete="off">
+    <input id="pw" type="password" placeholder="Admin password" autocomplete="current-password" aria-label="Admin password">
+    <button id="bUnlock" type="submit">Unlock</button>
+    <button id="bNow" class="alt" type="button" hidden>Save now</button>
+    <label class="rem"><input type="checkbox" id="remember"> Remember on this device</label>
+  </form>
+</div>
 <main>
-<p class="note">💡 A section appears on the invitation only when its <b>Show</b> switch is on <b>and</b> it has details (e.g. Gallery needs at least one photo, Families needs parents’ names, RSVP needs a WhatsApp number). Fill it in whenever you have it, then press <b>Save</b>.</p>
+<p class="note">💡 A section appears on the invitation only when its <b>Show</b> switch is on <b>and</b> it has details (e.g. Gallery needs at least one photo, Families needs parents’ names, RSVP needs a WhatsApp number). Edits save by themselves a moment after you stop typing, and open invitations refresh within about 10 seconds.</p>
 <div id="form"></div>
 
-<div class="card">
-  <h2>Preview &amp; Save</h2>
-  <p class="h">Preview first, then save. Saving commits <code>config.json</code> to your GitHub repo and the live site updates after your host redeploys (usually under a minute).</p>
-  <div class="btns">
-    <button class="alt" id="bPrev" type="button">👁 Preview invitation</button>
-    <button id="bSave" type="button">💾 Save to GitHub</button>
-    <button class="alt" id="bDl" type="button">⬇ Download config.json</button>
-  </div>
-  <details style="margin-top:18px" open>
-    <summary>GitHub connection</summary>
-    <div class="two">
-      <div><label for="repo">Repository (owner/name)</label><input id="repo" placeholder="your-username/your-repo"></div>
-      <div><label for="branch">Branch</label><input id="branch" value="main"></div>
-    </div>
-    <label for="token">Personal access token</label>
-    <input id="token" type="password" placeholder="github_pat_…" autocomplete="off">
-    <ol>
-      <li>GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token.</li>
-      <li>Repository access: only this invitation’s repo. Permission: <b>Contents → Read and write</b>.</li>
-      <li>Paste it above. It is kept only in this browser. Without it nobody can save changes.</li>
-    </ol>
-    <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="remember" style="width:auto"> Remember token on this device</label>
-  </details>
-  <details style="margin-top:14px">
-    <summary>Advanced: edit raw config JSON</summary>
-    <textarea id="raw" spellcheck="false"></textarea>
-    <div class="btns"><button class="alt" id="bApply" type="button">Apply JSON</button></div>
-  </details>
-</div>
 </main>
 <div id="msg" role="status"></div>
 <audio id="aud" preload="none"></audio>
@@ -187,7 +177,7 @@ function build(){
   '<div class="btns"><button class="alt" id="tPlay" type="button">▶ Test music</button><button class="alt" id="tStop" type="button">■ Stop</button></div></details>';
  $('#form').innerHTML=h;sync();badges();
 }
-function sync(){$('#raw').value=JSON.stringify(C,null,2)}
+function sync(){if(LIVE)queueSave()}
 
 var F=$('#form');
 F.addEventListener('input',function(e){var el=e.target,p=el.getAttribute&&el.getAttribute('data-p');
@@ -225,35 +215,46 @@ document.addEventListener('click',function(e){
   a.src=u;a.volume=((C.music||{}).volume==null?.6:C.music.volume);a.play().then(function(){msg('Playing ✔ this link works.','ok',2500)}).catch(function(){msg('Could not play this link. Use a direct link to an audio file (.mp3 / .m4a), not a webpage.','bad',6000)})}
  if(e.target.id==='tStop')$('#aud').pause()});
 
-$('#bApply').onclick=function(){try{C=JSON.parse($('#raw').value);build();msg('JSON applied.','ok',2000)}catch(e){msg('Invalid JSON: '+e.message,'bad',6000)}};
-$('#bPrev').onclick=function(){try{localStorage.setItem('wc_preview',JSON.stringify(C));window.open('index.html?preview=1','_blank')}catch(e){msg('Preview needs browser storage enabled.','bad',4000)}};
-$('#bDl').onclick=function(){var b=new Blob([JSON.stringify(C,null,2)+'\n'],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='config.json';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)};
-
-/* GitHub save */
-function b64(s){return btoa(unescape(encodeURIComponent(s)))}
-function repoInfo(){var r=$('#repo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/$/,'');if(!/^[^/\s]+\/[^/\s]+$/.test(r))throw new Error('Enter the repository as owner/name.');return{repo:r,branch:$('#branch').value.trim()||'main'}}
-async function gh(path,opt){
- var t=$('#token').value.trim();if(!t)throw new Error('Enter your GitHub token first.');
- var r=await fetch('https://api.github.com/repos/'+path,Object.assign({headers:{'Authorization':'Bearer '+t,'Accept':'application/vnd.github+json'}},opt||{}));
- var j=await r.json().catch(function(){return{}});
- if(!r.ok)throw new Error(r.status===401?'Token rejected (401). Check it is correct and not expired.':r.status===403?'Token lacks permission (403). It needs Contents: Read and write.':r.status===404?'Repo/branch/file not found (404), or token has no access to this repo.':(j.message||('GitHub error '+r.status)));
- return j}
-$('#bSave').onclick=async function(){var btn=this;btn.disabled=true;
- try{JSON.parse($('#raw').value);var ri=repoInfo();
-  if($('#remember').checked)localStorage.setItem('wc_token',$('#token').value.trim());else localStorage.removeItem('wc_token');
-  localStorage.setItem('wc_repo',ri.repo);localStorage.setItem('wc_branch',ri.branch);
-  msg('Saving…','info');
-  var cur=await gh(ri.repo+'/contents/config.json?ref='+encodeURIComponent(ri.branch));
-  await gh(ri.repo+'/contents/config.json',{method:'PUT',headers:{'Authorization':'Bearer '+$('#token').value.trim(),'Accept':'application/vnd.github+json','Content-Type':'application/json'},
-   body:JSON.stringify({message:'Update invitation via admin',content:b64(JSON.stringify(C,null,2)+'\n'),sha:cur.sha,branch:ri.branch})});
-  msg('Saved ✔ The live site will update after redeploy (about a minute).','ok',8000)
- }catch(e){msg(e.message,'bad',9000)}
- btn.disabled=false};
+/* ---- live save: edits go straight to the database via /api/config (no GitHub, no redeploy) ---- */
+var LIVE=false,PW='',dirty=false,saving=false,again=false,timer=null;
+function status(kind,text){var l=$('#live');l.className=kind;$('#lst').textContent=text;$('#bNow').hidden=(kind==='locked')}
+function clock(){return new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+function lock(why){PW='';try{sessionStorage.removeItem('as_pw');localStorage.removeItem('as_pw')}catch(e){}status('locked',why||'Locked: enter the admin password to go live')}
+function queueSave(){dirty=true;if(!PW){status('locked','Not saved yet: enter the admin password to go live');return}
+ status('busy','Changes pending…');clearTimeout(timer);timer=setTimeout(save,1200)}
+async function save(){
+ if(!PW||!dirty)return;
+ if(saving){again=true;return}
+ saving=true;dirty=false;status('busy','Saving…');
+ try{
+  var r=await fetch('/api/config',{method:'PUT',headers:{'Content-Type':'application/json','Authorization':'Bearer '+PW},body:JSON.stringify(C)});
+  var j=await r.json().catch(function(){return{}});
+  if(r.status===401){dirty=true;lock('Password rejected: unlock again');msg('Wrong password.','bad',5000)}
+  else if(!r.ok){dirty=true;status('locked',j.error||('Could not save (error '+r.status+')'));msg(j.error||'Could not save. Your changes are still here; try “Save now”.','bad',8000)}
+  else status('on','Live ✔ saved at '+clock())
+ }catch(e){dirty=true;status('locked','Offline? Could not save. Your changes are still here.')}
+ saving=false;if(again){again=false;if(dirty)queueSave()}}
+async function unlock(pw,quiet){
+ try{
+  var r=await fetch('/api/verify',{method:'POST',headers:{'Authorization':'Bearer '+pw}});
+  var j=await r.json().catch(function(){return{}});
+  if(!r.ok){if(!quiet)msg(j.error||'Could not unlock.','bad',6000);lock(quiet?'':'Locked: '+(j.error||'could not unlock'));return false}
+  PW=pw;
+  try{if($('#remember').checked)localStorage.setItem('as_pw',pw);else{localStorage.removeItem('as_pw');sessionStorage.setItem('as_pw',pw)}}catch(e){}
+  $('#pw').value='';status('on','Live ✔ every change saves automatically');
+  if(dirty)queueSave();return true
+ }catch(e){if(!quiet)msg('Could not reach the server.','bad',6000);return false}}
+$('#lform').addEventListener('submit',function(e){e.preventDefault();var v=$('#pw').value;if(v)unlock(v)});
+$('#bNow').onclick=function(){dirty=true;clearTimeout(timer);save()};
+addEventListener('beforeunload',function(e){if(dirty||saving){e.preventDefault();e.returnValue=''}});
 
 (function init(){
- try{$('#repo').value=localStorage.getItem('wc_repo')||'';$('#branch').value=localStorage.getItem('wc_branch')||'main';var t=localStorage.getItem('wc_token');if(t){$('#token').value=t;$('#remember').checked=true}}catch(e){}
- fetch('config.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){C=j;build()})
- .catch(function(){msg('Could not load config.json. Open this page from your website (not as a local file).','bad')});
+ var saved='';try{saved=sessionStorage.getItem('as_pw')||localStorage.getItem('as_pw')||'';if(localStorage.getItem('as_pw'))$('#remember').checked=true}catch(e){}
+ /* load what is live now; config.json is only the starting point before the first save */
+ fetch('/api/config',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})
+ .catch(function(){return fetch('config.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()})})
+ .then(function(j){C=j;build();LIVE=true;if(saved)unlock(saved,true)})
+ .catch(function(){msg('Could not load the invitation settings. Open this page from your website (not as a local file).','bad')});
 })();
 })();
 </script>

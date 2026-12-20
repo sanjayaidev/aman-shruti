@@ -1,0 +1,16 @@
+{
+  "name": "aman-shruti-invitation",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Wedding invitation with a live admin (config stored in Postgres via Prisma, tables prefixed as_)",
+  "scripts": {
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.0",
+    "prisma": "^6.19.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

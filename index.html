@@ -229,6 +229,8 @@ var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* config.json is the source of truth; an inline copy (#inline-config) is only a fallback for single-file previews */
 async function loadConfig(){
  if(/[?&]preview=1/.test(location.search)){try{var pv=localStorage.getItem('wc_preview');if(pv)return JSON.parse(pv)}catch(e){}}
+ /* live config from the database first; config.json is only the fallback (e.g. before the first admin save) */
+ try{var ra=await fetch('/api/config',{cache:'no-store'});if(ra.ok)return await ra.json()}catch(e){}
  try{var r=await fetch('config.json',{cache:'no-cache'});if(r.ok)return await r.json()}catch(e){}
  var el=document.getElementById('inline-config');if(el)return JSON.parse(el.textContent);
  throw new Error('config.json not found. Open this page through a web server (or Netlify), not file://');
@@ -240,6 +242,9 @@ function confetti(n){if(reduce)return;var L=$('#cfl'),cs=['#f2a900','#ff2e93','#
   L.appendChild(e);(function(x){setTimeout(function(){x.remove()},3800)})(e)}}
 
 function render(C){
+  /* render() can run again on live updates: stop the previous run's loops first */
+  if(window.__stopMove){window.__stopMove();window.__stopMove=null}
+  clearInterval(window.__tk);
   var T=function(x){return String(x==null?'':x).trim()},ok=function(o){return !!o&&o.show!==false},lines=function(a){return(a||[]).map(T).filter(Boolean)};
  var H=C.hero||{},S=C.story||{},E=C.events||{},V=C.venue||{},R=C.rsvp||{},F=C.footer||{},FM=C.families||{},G=C.gallery||{},B=C.banner||{},W=C.wardrobe||{},GT=C.gate||{};
  document.title=(C.meta&&C.meta.title)||(H.name1+' & '+H.name2);
@@ -294,7 +299,8 @@ function render(C){
 
  /* sparkles, scroll progress, scroll reveals */
  for(var k=0;k<28;k++){var sp=document.createElement('i');sp.className='spark';sp.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;--s:'+(6+Math.random()*12)+'px;--t:'+(2+Math.random()*3)+'s;animation-delay:-'+Math.random()*4+'s';$('.hero').appendChild(sp)}
- var pr=$('#prog');addEventListener('scroll',function(){var de=document.documentElement;pr.style.transform='scaleX('+Math.min(1,de.scrollTop/Math.max(1,de.scrollHeight-de.clientHeight))+')'},{passive:true});
+ var pr=$('#prog');if(window.__prog)removeEventListener('scroll',window.__prog);
+ window.__prog=function(){var de=document.documentElement;pr.style.transform='scaleX('+Math.min(1,de.scrollTop/Math.max(1,de.scrollHeight-de.clientHeight))+')'};addEventListener('scroll',window.__prog,{passive:true});
  if(!reduce&&'IntersectionObserver' in window){
   var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
   [['#story .wrap>*'],['.fc','a'],['.evhead .wrap>*'],['.dayhead'],['.ev','a'],['.vimg'],['.vname'],['.addr'],['.mapbox'],['.srsvp .wrap>*'],['footer .box'],['.arch','z'],['.pano .wrap>.label, .pano h2'],['.panoscroll','u'],['.pano1','u'],['.pcap'],['.evimg','u'],['.swr .wrap>*']].forEach(function(p){
@@ -311,7 +317,8 @@ function render(C){
   function move(now){if(!inView)return;if(lastTime)ps.scrollLeft+=(now-lastTime)*.12;lastTime=now;if(ps.scrollLeft>=loopAt)ps.scrollLeft-=loopAt;curve();frame=requestAnimationFrame(move)}
   function startMove(){if(!frame){lastTime=0;frame=requestAnimationFrame(move)}}
   function stopMove(){if(frame)cancelAnimationFrame(frame);frame=0;lastTime=0}
-  ps.addEventListener('scroll',function(){requestAnimationFrame(curve)},{passive:true});addEventListener('resize',curve);
+  ps.addEventListener('scroll',function(){requestAnimationFrame(curve)},{passive:true});
+  if(window.__curve)removeEventListener('resize',window.__curve);window.__curve=curve;addEventListener('resize',curve);window.__stopMove=stopMove;
   curve();
   if('IntersectionObserver' in window){var galleryObserver=new IntersectionObserver(function(entries){inView=entries[0].isIntersecting;if(inView)startMove();else stopMove()});galleryObserver.observe(ps)}else startMove()}
 
@@ -319,7 +326,7 @@ function render(C){
  var target=new Date(H.countdownTo).getTime(),pad=function(x){return x<10?'0'+x:''+x};
  function tick(){var t=Math.max(0,target-Date.now());
   $('#d').textContent=Math.floor(t/864e5);$('#h').textContent=pad(Math.floor(t%864e5/36e5));$('#m').textContent=pad(Math.floor(t%36e5/6e4));$('#s').textContent=pad(Math.floor(t%6e4/1e3));var se=$('#s');se.classList.remove('tk');void se.offsetWidth;se.classList.add('tk')}
- if($('#d')){tick();setInterval(tick,1000)}
+ if($('#d')){tick();window.__tk=setInterval(tick,1000)}
 
  /* RSVP */
  var form=$('#rsvp');
@@ -384,7 +391,13 @@ function setup(C){
  gate.focus();
 }
 
-loadConfig().then(setup).catch(function(err){document.body.classList.remove('locked');$('#gate').style.display='none';document.body.insertAdjacentHTML('afterbegin','<p id="fatal">'+esc(err.message)+'</p>')});
+/* live updates: when the admin saves, re-render in place (no reload, music keeps playing) */
+function watch(cur){var last=JSON.stringify(cur);
+ setInterval(async function(){if(document.hidden)return;
+  try{var r=await fetch('/api/config',{cache:'no-store'});if(!r.ok)return;var n=await r.json(),s=JSON.stringify(n);
+   if(s!==last){last=s;var y=window.scrollY;render(n);window.scrollTo(0,y)}}catch(e){}},10000)}
+
+loadConfig().then(function(C){setup(C);if(!/[?&]preview=1/.test(location.search))watch(C)}).catch(function(err){document.body.classList.remove('locked');$('#gate').style.display='none';document.body.insertAdjacentHTML('afterbegin','<p id="fatal">'+esc(err.message)+'</p>')});
 })();
 </script>
 </body>
