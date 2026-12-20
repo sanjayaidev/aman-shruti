@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin · Aman & Shruti</title>
+<style>
+:root{--bg:#fbf5ec;--card:#fff;--ink:#2b1a10;--soft:#8a6a52;--rust:#9e1b32;--line:#e3cfae;--ok:#2e7d32;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--rust);color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.85;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:18px 16px 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px}
+.card h2{margin:0 0 4px;font-size:17px;color:var(--rust)}
+.card>p.h{margin:0 0 14px;color:var(--soft);font-size:14px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
+input,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:15px system-ui,sans-serif;background:#fff;color:var(--ink)}
+textarea{min-height:160px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.row{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row label{margin-top:0}
+.thumb{width:96px;height:96px;border-radius:10px;background:#eee center/cover no-repeat;border:1px solid var(--line);display:grid;place-items:center;color:#aaa;font-size:12px;text-align:center}
+.row small{display:block;color:var(--soft);margin-top:4px;font-size:12px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button{border:0;border-radius:10px;padding:11px 18px;font:600 14px system-ui,sans-serif;cursor:pointer;background:var(--rust);color:#fff}
+button.alt{background:#fff;color:var(--rust);border:1.5px solid var(--rust)}
+button:disabled{opacity:.5;cursor:wait}
+#msg{position:fixed;left:0;right:0;bottom:0;padding:14px 18px;font-size:14px;font-weight:600;color:#fff;background:#444;display:none;z-index:9}
+#msg.ok{background:var(--ok);display:block}#msg.bad{background:var(--bad);display:block}#msg.info{background:#444;display:block}
+details summary{cursor:pointer;font-weight:600;color:var(--rust)}
+ol{padding-left:20px;margin:8px 0;color:var(--soft);font-size:14px}
+code{background:#f4eadb;padding:1px 5px;border-radius:5px;font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.row{grid-template-columns:72px 1fr}.thumb{width:72px;height:72px}.two{grid-template-columns:1fr}}
+
+details.card>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:17px;font-weight:700;color:var(--rust)}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary:after{content:"＋";margin-left:auto;font-size:18px}details.card[open]>summary:after{content:"－"}
+em.b{font-style:normal;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;background:#e8f5e9;color:var(--ok);order:2}
+em.b.off{background:#fdecea;color:var(--bad)}
+details.card>summary span{order:1}details.card>summary:after{order:3}
+.ck{display:flex!important;gap:8px;align-items:center;font-weight:600;background:#fbf5ec;border:1px solid var(--line);padding:10px 12px;border-radius:10px}
+.ck input{width:auto}
+.sb{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;background:#fffdf9}
+.sb>b{color:var(--rust)}.sb .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+button.x{background:#fff;color:var(--bad);border:1.5px solid var(--bad);padding:6px 12px;font-size:12px}
+button.sm{padding:7px 13px;font-size:13px}
+.ir{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:start}.ir .thumb{width:64px;height:64px}
+.cnt{display:flex;align-items:center;gap:8px;margin:12px 0}.cnt input{width:76px;text-align:center}.cnt button{padding:8px 14px}
+textarea.s{min-height:70px;font-family:inherit;font-size:15px}
+select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:15px system-ui;background:#fff}
+.note{background:#fff8e1;border:1px solid #f0d58a;border-radius:10px;padding:10px 12px;font-size:13px;color:#6b5200;margin:0 0 14px}
+</style>
+</head>
+<body>
+<header><h1>Invitation Admin · Aman & Shruti</h1><p>Edit every detail. Sections with no details stay hidden automatically.</p></header>
+<main>
+<p class="note">💡 A section appears on the invitation only when its <b>Show</b> switch is on <b>and</b> it has details (e.g. Gallery needs at least one photo, Families needs parents’ names, RSVP needs a WhatsApp number). Fill it in whenever you have it, then press <b>Save</b>.</p>
+<div id="form"></div>
+
+<div class="card">
+  <h2>Preview &amp; Save</h2>
+  <p class="h">Preview first, then save. Saving commits <code>config.json</code> to your GitHub repo and the live site updates after your host redeploys (usually under a minute).</p>
+  <div class="btns">
+    <button class="alt" id="bPrev" type="button">👁 Preview invitation</button>
+    <button id="bSave" type="button">💾 Save to GitHub</button>
+    <button class="alt" id="bDl" type="button">⬇ Download config.json</button>
+  </div>
+  <details style="margin-top:18px" open>
+    <summary>GitHub connection</summary>
+    <div class="two">
+      <div><label for="repo">Repository (owner/name)</label><input id="repo" placeholder="your-username/your-repo"></div>
+      <div><label for="branch">Branch</label><input id="branch" value="main"></div>
+    </div>
+    <label for="token">Personal access token</label>
+    <input id="token" type="password" placeholder="github_pat_…" autocomplete="off">
+    <ol>
+      <li>GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token.</li>
+      <li>Repository access: only this invitation’s repo. Permission: <b>Contents → Read and write</b>.</li>
+      <li>Paste it above. It is kept only in this browser. Without it nobody can save changes.</li>
+    </ol>
+    <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="remember" style="width:auto"> Remember token on this device</label>
+  </details>
+  <details style="margin-top:14px">
+    <summary>Advanced: edit raw config JSON</summary>
+    <textarea id="raw" spellcheck="false"></textarea>
+    <div class="btns"><button class="alt" id="bApply" type="button">Apply JSON</button></div>
+  </details>
+</div>
+</main>
+<div id="msg" role="status"></div>
+<audio id="aud" preload="none"></audio>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},C=null,OPEN={};
+var ea=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')};
+function get(o,p){return p.split('.').reduce(function(a,k){return a&&a[k]},o)}
+function set(o,p,v){var k=p.split('.'),l=k.pop(),t=k.reduce(function(a,x){return a[x]=a[x]||{}},o);t[l]=v}
+function fixUrl(u){u=(u||'').trim();if(!u)return u;
+ var m=u.match(/drive\.google\.com\/file\/d\/([^/?#]+)/)||u.match(/drive\.google\.com\/(?:open|uc)\?[^#]*id=([^&#]+)/);
+ if(m)return 'https://drive.google.com/uc?export=view&id='+m[1];
+ if(/(^|\.)dropbox\.com\//.test(u)){if(/[?&]dl=\d/.test(u))return u.replace(/([?&])dl=\d/,'$1raw=1');return /[?&]raw=1/.test(u)?u:u+(u.indexOf('?')<0?'?':'&')+'raw=1'}
+ return u}
+function msg(t,cls,ms){var m=$('#msg');m.textContent=t;m.className=cls||'info';clearTimeout(msg.t);if(ms)msg.t=setTimeout(function(){m.className=''},ms)}
+
+/* ---- field builders (each returns HTML bound to config via data-p / data-t) ---- */
+function inp(p,l,o){o=o||{};var t=o.t||'text',v=get(C,p),h=o.h?'<small>'+o.h+'</small>':'',a=' data-p="'+p+'" data-t="'+t+'"';
+ if(t==='lines')return '<label>'+l+'</label><textarea class="s"'+a+' rows="3" placeholder="'+ea(o.ph||'One per line')+'">'+ea((v||[]).join('\n'))+'</textarea>'+h;
+ if(t==='area')return '<label>'+l+'</label><textarea class="s"'+a+'>'+ea(v)+'</textarea>'+h;
+ if(t==='img')return '<label>'+l+'</label><div class="ir"><div class="thumb" style="background-image:'+(v?'url(&quot;'+ea(v)+'&quot;)':'none')+'">'+(v?'':'no image')+'</div><div><input'+a+' type="url" inputmode="url" value="'+ea(v)+'" placeholder="https://… or assets/photo.jpg">'+h+'</div></div>';
+ if(t==='url')return '<label>'+l+'</label><input'+a+' type="url" inputmode="url" value="'+ea(v)+'" placeholder="https://…">'+h;
+ if(t==='colors')return '<label>'+l+'</label><input'+a+' value="'+ea((v||[]).join(', '))+'" placeholder="#f4a6c0, #fff1d0">'+h;
+ if(t==='dt')return '<label>'+l+'</label><input'+a+' type="datetime-local" value="'+ea(v?String(v).slice(0,16):'')+'">'+h;
+ if(t==='sel')return '<label>'+l+'</label><select'+a+'>'+o.o.map(function(x){return'<option value="'+x[0]+'"'+(v===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select>'+h;
+ return '<label>'+l+'</label><input'+a+' value="'+ea(v)+'" placeholder="'+ea(o.ph||'')+'">'+h}
+function chk(p,l){return '<label class="ck"><input type="checkbox" data-p="'+p+'" data-t="bool"'+(get(C,p)!==false?' checked':'')+'> '+l+'</label>'}
+function sec(id,title,hint,showPath,body){return '<details class="card" data-id="'+id+'"'+(OPEN[id]?' open':'')+'><summary><span>'+title+'</span><em class="b" data-badge="'+id+'"></em></summary><p class="h" style="margin-top:6px">'+hint+'</p>'+(showPath?chk(showPath,'Show this section on the invitation'):'')+body+'</details>'}
+function btn(act,a,b,l,c){return '<button type="button" class="'+(c||'alt sm')+'" data-act="'+act+'" data-a="'+(a==null?'':a)+'" data-b="'+(b==null?'':b)+'">'+l+'</button>'}
+
+/* ---- is each section currently visible on the invitation? ---- */
+var L=function(a){return(a||[]).filter(function(x){return String(x||'').trim()})};
+var HAS={
+ story:function(){return C.story&&C.story.image},
+ gallery:function(){var g=C.gallery||{};return L((g.images||[]).map(function(i){return i&&i.src})).length||(g.single&&g.single.image)},
+ families:function(){var f=C.families||{};return[f.bride,f.groom].some(function(x){return x&&L(x.parents).length})},
+ events:function(){return((C.events||{}).days||[]).some(function(d){return d.show!==false&&(d.items||[]).some(function(e){return e.show!==false&&e.title})})},
+ banner:function(){return C.banner&&C.banner.image},
+ wardrobe:function(){return C.wardrobe&&C.wardrobe.image},
+ venue:function(){var v=C.venue||{};return v.name||L(v.address).length||v.mapsUrl},
+ rsvp:function(){var r=C.rsvp||{};return(r.mode==='whatsapp'&&String(r.whatsapp||'').replace(/\D/g,'').length>5)||(r.mode==='endpoint'&&r.endpoint)||r.mode==='netlify'},
+ footer:function(){var f=C.footer||{};return f.names||L(f.left).length||L(f.right).length||f.regards}
+};
+var NEED={story:'add a couple photo',gallery:'add a photo',families:'add parents’ names',events:'add an event',banner:'add a banner photo',wardrobe:'add the planner image',venue:'add venue name / map',rsvp:'add WhatsApp number',footer:'add names'};
+function badges(){document.querySelectorAll('[data-badge]').forEach(function(b){var id=b.getAttribute('data-badge'),h=HAS[id];if(!h){b.remove();return}
+ var sh=(C[id]||{}).show!==false,on=sh&&!!h();b.className='b'+(on?'':' off');b.textContent=on?'Showing':(!sh?'Hidden (switched off)':'Hidden · '+NEED[id])})}
+
+/* ---- form ---- */
+function build(){
+ var g=C.gallery=C.gallery||{};g.images=g.images||[];g.single=g.single||{};
+ var h='';
+ h+=sec('cover','Cover &amp; title','First screen guests see, and the browser tab title.',null,
+  inp('meta.title','Page title')+inp('gate.image','Cover image (Ganesh ji)',{t:'img'})+inp('gate.prompt','Cover button text'));
+ h+=sec('hero','Names, dates &amp; countdown','Top of the invitation. Always visible.',null,
+  inp('hero.name1','First name')+inp('hero.name2','Second name')+inp('hero.tagline','Tagline')+inp('hero.invite','Invite line')+
+  inp('hero.dates','Dates (shown at the top)',{t:'lines',ph:'28th January 2027\n29th January 2027'})+inp('hero.venue','Venue line (optional)')+
+  inp('hero.countdownTo','Countdown to (India time)',{t:'dt',h:'Leave empty to hide the countdown.'})+inp('hero.image','Hero background photo (optional)',{t:'img',h:'Empty = plain maroon background.'}));
+ h+=sec('story','Our story (couple photo)','Needs a couple photo to appear.','story.show',
+  inp('story.heading','Heading')+inp('story.image','Couple photo',{t:'img'})+inp('story.quote','Quote',{t:'area'})+inp('story.by','Signed by'));
+ var n=g.images.length,gb=chk('gallery.show','Show this section on the invitation')+inp('gallery.label','Small label')+inp('gallery.heading','Heading')+
+  '<div class="cnt"><b>Number of slides</b>'+btn('slides',-1,null,'−','alt')+'<input id="slN" type="number" min="0" max="20" value="'+n+'">'+btn('slides',1,null,'+','alt')+'</div><small style="color:var(--soft)">Set how many sliding photos you want. Set 0 (or untick Show) to hide the slider.</small>';
+ g.images.forEach(function(x,i){gb+='<div class="sb"><b>Slide '+(i+1)+'</b>'+inp('gallery.images.'+i+'.src','Photo',{t:'img'})+inp('gallery.images.'+i+'.alt','Description (optional)')+'</div>'});
+ gb+='<div class="sb"><b>Wide photo under the slider (optional)</b>'+inp('gallery.single.image','Photo',{t:'img'})+inp('gallery.single.caption','Caption')+'</div>';
+ h+=sec('gallery','Photo gallery (sliding)','Sliding photo strip. Choose how many slides you have.',null,gb);
+ var fm=function(k,t){return '<div class="sb"><b>'+t+'</b>'+inp('families.'+k+'.title','Card title')+inp('families.'+k+'.name','Name')+inp('families.'+k+'.relation','Relation (e.g. Son of)')+inp('families.'+k+'.parents','Parents',{t:'lines'})+'</div>'};
+ h+=sec('families','Families','Needs at least one parents’ list to appear.','families.show',inp('families.label','Small label')+inp('families.heading','Heading')+fm('bride','Bride’s family')+fm('groom','Groom’s family'));
+ var eb=inp('events.label','Small label')+inp('events.heading','Heading')+inp('events.dressTitle','Heading for outfit suggestions');
+ ((C.events=C.events||{}).days=C.events.days||[]).forEach(function(d,i){var dp='events.days.'+i;
+  eb+='<div class="sb"><div class="top"><b>Day '+(i+1)+'</b>'+btn('delDay',i,null,'Remove day','x')+'</div>'+chk(dp+'.show','Show this day')+inp(dp+'.date','Date heading',{ph:'Thursday, 28th January 2027'});
+  (d.items=d.items||[]).forEach(function(e,j){var p=dp+'.items.'+j;
+   eb+='<div class="sb"><div class="top"><b>Event '+(j+1)+(e.title?' · '+ea(e.title):'')+'</b>'+btn('delEv',i,j,'Remove','x')+'</div>'+chk(p+'.show','Show this event')+
+    inp(p+'.icon','Emoji icon')+inp(p+'.title','Title')+inp(p+'.sub','Subtitle')+inp(p+'.time','Time (optional)',{ph:'e.g. 7:00 PM onwards'})+inp(p+'.theme','Dress theme')+inp(p+'.colors','Accent colours (hex, comma separated)',{t:'colors'})+inp(p+'.text','Description',{t:'area'})+
+    '<label>What to wear</label>';
+   (e.dress||[]).forEach(function(x,k){eb+='<div class="two" style="margin-bottom:8px"><div>'+inp(p+'.dress.'+k+'.who','Who')+'</div><div>'+inp(p+'.dress.'+k+'.text','Outfit idea',{t:'area'})+btn('delDress',i,j+'.'+k,'Remove outfit','x')+'</div></div>'});
+   eb+=btn('addDress',i,j,'＋ Add outfit line')+inp(p+'.image','Event photo',{t:'img'})+'</div>'});
+  eb+=btn('addEv',i,null,'＋ Add event to this day')+'</div>'});
+ eb+=btn('addDay',null,null,'＋ Add another day','sm');
+ h+=sec('events','Events &amp; dress code','Each event card, with outfit ideas for the couple.','events.show',eb);
+ h+=sec('banner','Banner photo','Full-width photo with a quote. Needs a photo to appear.','banner.show',inp('banner.image','Photo',{t:'img'})+inp('banner.quote','Quote'));
+ h+=sec('wardrobe','Wardrobe planner image','Shows your full planner picture as one section (off by default).','wardrobe.show',inp('wardrobe.label','Small label')+inp('wardrobe.heading','Heading')+inp('wardrobe.image','Planner image',{t:'img'}));
+ h+=sec('venue','Venue &amp; map','The map appears as soon as a venue name, address or map link is present.','venue.show',
+  inp('venue.label','Small label')+inp('venue.heading','Heading')+inp('venue.name','Venue name')+inp('venue.address','Address',{t:'lines',ph:'Address line 1\nCity, State PIN'})+
+  inp('venue.mapsUrl','Google Maps link',{t:'url',h:'Paste the share link from Google Maps.'})+
+  inp('venue.mapsEmbedUrl','Map preview link (optional)',{t:'url',h:'Leave empty — the preview is built from the venue name and address.'})+
+  inp('venue.mapsText','Map button text')+inp('venue.image','Venue photo (optional)',{t:'img'}));
+ h+=sec('rsvp','RSVP','Needs a WhatsApp number (or endpoint) to appear.','rsvp.show',
+  inp('rsvp.label','Small label')+inp('rsvp.heading','Heading')+inp('rsvp.intro','Intro text',{t:'area',h:'Use {deadline} where the date should go.'})+inp('rsvp.deadline','Reply by (date text)')+
+  inp('rsvp.mode','How replies are sent',{t:'sel',o:[['whatsapp','WhatsApp message'],['netlify','Netlify form'],['endpoint','Custom endpoint']]})+
+  inp('rsvp.whatsapp','WhatsApp number',{ph:'919876543210',h:'Country code + number, digits only.'})+inp('rsvp.endpoint','Endpoint URL (only for custom endpoint)',{t:'url'})+
+  inp('rsvp.from','“Joining from” choices',{t:'lines'})+inp('rsvp.events','Event choices',{t:'lines'})+inp('rsvp.guests','Guest count choices',{t:'lines'})+
+  inp('rsvp.button','Button text')+inp('rsvp.thanks','Thank-you message')+inp('rsvp.thanksBy','Thank-you signature')+inp('rsvp.error','Error message'));
+ h+=sec('footer','Footer &amp; blessings','Closing block. Blessing columns appear only when filled.','footer.show',
+  inp('footer.names','Names')+inp('footer.blessing','Blessing heading')+inp('footer.left','Left column',{t:'lines'})+inp('footer.right','Right column',{t:'lines'})+inp('footer.regards','Regards / awaiting eyes',{t:'area'}));
+ h+='<details class="card" data-id="music"'+(OPEN.music?' open':'')+'><summary><span>Music</span></summary><p class="h" style="margin-top:6px">Direct link to an MP3/M4A/OGG, or a file in the site folder (e.g. song.mp4). Empty = soft built-in instrumental.</p>'+
+  inp('music.src','Music file or link',{t:'url'})+'<label for="vol">Volume: <span id="volv">'+Math.round(((C.music||{}).volume==null?.6:C.music.volume)*100)+'</span>%</label><input id="vol" type="range" min="0" max="100" value="'+Math.round(((C.music||{}).volume==null?.6:C.music.volume)*100)+'">'+
+  '<div class="btns"><button class="alt" id="tPlay" type="button">▶ Test music</button><button class="alt" id="tStop" type="button">■ Stop</button></div></details>';
+ $('#form').innerHTML=h;sync();badges();
+}
+function sync(){$('#raw').value=JSON.stringify(C,null,2)}
+
+var F=$('#form');
+F.addEventListener('input',function(e){var el=e.target,p=el.getAttribute&&el.getAttribute('data-p');
+ if(el.id==='vol'){C.music=C.music||{};C.music.volume=el.value/100;$('#volv').textContent=el.value;$('#aud').volume=el.value/100;sync();return}
+ if(el.id==='slN')return;
+ if(!p)return;var t=el.getAttribute('data-t'),v=el.value;
+ if(t==='bool')v=el.checked;
+ else if(t==='lines')v=v.split('\n').map(function(x){return x.trim()}).filter(Boolean);
+ else if(t==='colors')v=v.split(',').map(function(x){return x.trim()}).filter(Boolean);
+ else if(t==='dt')v=v?v+':00+05:30':'';
+ else if(t==='img'||t==='url'){v=fixUrl(v);if(t==='img'){var th=el.closest('.ir').querySelector('.thumb');th.style.backgroundImage=v?'url("'+v.replace(/"/g,'%22')+'")':'none';th.textContent=v?'':'no image'}}
+ set(C,p,v);sync();badges()});
+F.addEventListener('change',function(e){var el=e.target;
+ if(el.id==='slN'){setSlides(parseInt(el.value,10)||0);return}
+ if(el.getAttribute&&/^(img|url)$/.test(el.getAttribute('data-t')||'')){var f=fixUrl(el.value);if(f!==el.value)el.value=f}
+ if(el.getAttribute&&el.getAttribute('data-t')==='bool')badges()});
+function setSlides(n){n=Math.max(0,Math.min(20,n));var a=C.gallery.images;while(a.length<n)a.push({src:'',alt:''});a.length=n;build();OPEN.gallery=true;$('[data-id=gallery]').open=true}
+F.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;
+ var act=b.getAttribute('data-act'),a=b.getAttribute('data-a'),c=b.getAttribute('data-b'),D=C.events.days;
+ if(act==='slides')return setSlides(C.gallery.images.length+parseInt(a,10));
+ if(act==='addDay')D.push({show:true,date:'',items:[]});
+ else if(act==='delDay'){if(!confirm('Remove this whole day and its events?'))return;D.splice(+a,1)}
+ else if(act==='addEv')D[+a].items.push({show:true,icon:'✨',title:'New event',sub:'',time:'',theme:'',colors:[],text:'',dress:[],image:''});
+ else if(act==='delEv'){if(!confirm('Remove this event?'))return;D[+a].items.splice(+c,1)}
+ else if(act==='addDress'){var it=D[+a].items[+c];(it.dress=it.dress||[]).push({who:'',text:''})}
+ else if(act==='delDress'){var q=c.split('.');D[+a].items[+q[0]].dress.splice(+q[1],1)}
+ else return;
+ build();OPEN.events=true;$('[data-id=events]').open=true});
+document.addEventListener('toggle',function(e){var d=e.target;if(d.getAttribute&&d.getAttribute('data-id'))OPEN[d.getAttribute('data-id')]=d.open},true);
+
+/* music test */
+document.addEventListener('click',function(e){
+ if(e.target.id==='tPlay'){var a=$('#aud'),u=fixUrl((C.music||{}).src||'');
+  if(!u){msg('No file entered — the built-in soft instrumental will play on the invitation.','info',3500);return}
+  a.src=u;a.volume=((C.music||{}).volume==null?.6:C.music.volume);a.play().then(function(){msg('Playing ✔ this link works.','ok',2500)}).catch(function(){msg('Could not play this link. Use a direct link to an audio file (.mp3 / .m4a), not a webpage.','bad',6000)})}
+ if(e.target.id==='tStop')$('#aud').pause()});
+
+$('#bApply').onclick=function(){try{C=JSON.parse($('#raw').value);build();msg('JSON applied.','ok',2000)}catch(e){msg('Invalid JSON: '+e.message,'bad',6000)}};
+$('#bPrev').onclick=function(){try{localStorage.setItem('wc_preview',JSON.stringify(C));window.open('index.html?preview=1','_blank')}catch(e){msg('Preview needs browser storage enabled.','bad',4000)}};
+$('#bDl').onclick=function(){var b=new Blob([JSON.stringify(C,null,2)+'\n'],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='config.json';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)};
+
+/* GitHub save */
+function b64(s){return btoa(unescape(encodeURIComponent(s)))}
+function repoInfo(){var r=$('#repo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/$/,'');if(!/^[^/\s]+\/[^/\s]+$/.test(r))throw new Error('Enter the repository as owner/name.');return{repo:r,branch:$('#branch').value.trim()||'main'}}
+async function gh(path,opt){
+ var t=$('#token').value.trim();if(!t)throw new Error('Enter your GitHub token first.');
+ var r=await fetch('https://api.github.com/repos/'+path,Object.assign({headers:{'Authorization':'Bearer '+t,'Accept':'application/vnd.github+json'}},opt||{}));
+ var j=await r.json().catch(function(){return{}});
+ if(!r.ok)throw new Error(r.status===401?'Token rejected (401). Check it is correct and not expired.':r.status===403?'Token lacks permission (403). It needs Contents: Read and write.':r.status===404?'Repo/branch/file not found (404), or token has no access to this repo.':(j.message||('GitHub error '+r.status)));
+ return j}
+$('#bSave').onclick=async function(){var btn=this;btn.disabled=true;
+ try{JSON.parse($('#raw').value);var ri=repoInfo();
+  if($('#remember').checked)localStorage.setItem('wc_token',$('#token').value.trim());else localStorage.removeItem('wc_token');
+  localStorage.setItem('wc_repo',ri.repo);localStorage.setItem('wc_branch',ri.branch);
+  msg('Saving…','info');
+  var cur=await gh(ri.repo+'/contents/config.json?ref='+encodeURIComponent(ri.branch));
+  await gh(ri.repo+'/contents/config.json',{method:'PUT',headers:{'Authorization':'Bearer '+$('#token').value.trim(),'Accept':'application/vnd.github+json','Content-Type':'application/json'},
+   body:JSON.stringify({message:'Update invitation via admin',content:b64(JSON.stringify(C,null,2)+'\n'),sha:cur.sha,branch:ri.branch})});
+  msg('Saved ✔ The live site will update after redeploy (about a minute).','ok',8000)
+ }catch(e){msg(e.message,'bad',9000)}
+ btn.disabled=false};
+
+(function init(){
+ try{$('#repo').value=localStorage.getItem('wc_repo')||'';$('#branch').value=localStorage.getItem('wc_branch')||'main';var t=localStorage.getItem('wc_token');if(t){$('#token').value=t;$('#remember').checked=true}}catch(e){}
+ fetch('config.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){C=j;build()})
+ .catch(function(){msg('Could not load config.json. Open this page from your website (not as a local file).','bad')});
+})();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+{
+  "meta": {
+    "title": "Aman & Shruti — You’re Invited 🙏"
+  },
+  "theme": {
+    "rust": "#c1121f",
+    "gold": "#f2a900",
+    "sage": "#d81b60"
+  },
+  "music": {
+    "src": "song.mp4",
+    "volume": 0.6
+  },
+  "effects": {
+    "petals": {
+      "marigold": 26,
+      "jasmine": 16
+    },
+    "trail": {
+      "enabled": true,
+      "colors": [
+        "#f6b21e",
+        "#e8721c",
+        "#fbd25a",
+        "#e0607e",
+        "#ffffff"
+      ],
+      "size": 26,
+      "spacing": 30
+    }
+  },
+  "gate": {
+    "image": "assets/ganesh.jpg",
+    "prompt": "Open the invitation"
+  },
+  "hero": {
+    "image": "",
+    "tagline": "Shubh Vivah · Together with their families",
+    "name1": "Aman",
+    "name2": "Shruti",
+    "invite": "invite you to celebrate",
+    "dates": [
+      "28th January 2027",
+      "29th January 2027"
+    ],
+    "venue": "Dev Shanti Hotel and Resort",
+    "countdownTo": "2027-01-28T00:00:00+05:30",
+    "scroll": "Scroll to explore ↓"
+  },
+  "story": {
+    "show": true,
+    "heading": "two hearts, one beautiful journey....",
+    "image": "",
+    "quote": "\"We are delighted to invite you to celebrate the beginning of our forever\"",
+    "by": "— Aman & Shruti"
+  },
+  "gallery": {
+    "show": true,
+    "label": "Our moments",
+    "heading": "Little glimpses",
+    "images": [],
+    "single": {
+      "image": "",
+      "caption": "Looking forward"
+    }
+  },
+  "families": {
+    "show": true,
+    "label": "With love & blessings",
+    "heading": "Our Families",
+    "bride": {
+      "title": "Bride’s Family",
+      "name": "Shruti",
+      "relation": "Daughter of",
+      "parents": []
+    },
+    "groom": {
+      "title": "Groom’s Family",
+      "name": "Aman",
+      "relation": "Son of",
+      "parents": []
+    }
+  },
+  "events": {
+    "show": true,
+    "label": "28 & 29 January 2027",
+    "heading": "Celebrations",
+    "dressTitle": "What to wear",
+    "days": [
+      {
+        "show": true,
+        "date": "Thursday, 28th January 2027",
+        "items": [
+          {
+            "show": true,
+            "icon": "🪔",
+            "title": "Padharo Maro Desh",
+            "sub": "Mayra / Bhaat",
+            "time": "",
+            "theme": "Rajasthani Royal · Pink & Pastel",
+            "colors": [
+              "#f4a6c0",
+              "#fff1d0"
+            ],
+            "text": "A royal Rajasthani welcome with the Mayra / Bhaat ceremony. Come dressed in our pink & pastel theme.",
+            "dress": [
+              {
+                "who": "Aman",
+                "text": "Dusty rose or blush pink short achkan / bandhgala, ivory straight trousers, subtle gold buttons, traditional mojari."
+              },
+              {
+                "who": "Shruti",
+                "text": "Rajasthani pink lehenga or elegant pink suit with gota-patti details."
+              }
+            ],
+            "image": "assets/events/mayra.jpg"
+          },
+          {
+            "show": true,
+            "icon": "🎶",
+            "title": "Glitz & Glam",
+            "sub": "Sangeet",
+            "time": "Night",
+            "theme": "Bollywood Glam · Jewel Tones & Metallics",
+            "colors": [
+              "#2a3b7a",
+              "#d4af37"
+            ],
+            "text": "Music, dance and pure joy. Come ready to shine in your most glamorous jewel tones and metallics.",
+            "dress": [
+              {
+                "who": "Aman",
+                "text": "Midnight navy or black tuxedo, satin lapel, crisp white shirt, black bow tie and polished shoes."
+              },
+              {
+                "who": "Shruti",
+                "text": "Sequin gown or contemporary lehenga in silver, champagne or a deep jewel tone."
+              }
+            ],
+            "image": "assets/events/sangeet.jpg"
+          }
+        ]
+      },
+      {
+        "show": true,
+        "date": "Friday, 29th January 2027",
+        "items": [
+          {
+            "show": true,
+            "icon": "🌼",
+            "title": "Kesariya Rang Barse",
+            "sub": "Haldi Carnival",
+            "time": "Daytime",
+            "theme": "Outdoor Carnival & Pool Party · Pastel Hues",
+            "colors": [
+              "#ffd45c",
+              "#ffe9b0"
+            ],
+            "text": "Turmeric, laughter and colour — an outdoor carnival and pool party. Dress in light, breezy pastel hues.",
+            "dress": [
+              {
+                "who": "Aman",
+                "text": "Lightweight butter-yellow or ivory cotton-linen kurta, straight white trousers, comfortable kolhapuri sandals."
+              },
+              {
+                "who": "Shruti",
+                "text": "Pastel yellow, peach or floral lightweight outfit with practical footwear."
+              }
+            ],
+            "image": "assets/events/haldi.jpg"
+          },
+          {
+            "show": true,
+            "icon": "🔥",
+            "title": "Royal Pheras",
+            "sub": "Forever Begins",
+            "time": "Midnight",
+            "theme": "Ivory, Pastel Pink & Warm Gold",
+            "colors": [
+              "#f2b8c6",
+              "#e0b44c"
+            ],
+            "text": "The sacred pheras — where forever begins. Dress in ivory, pastel pink and warm gold.",
+            "dress": [
+              {
+                "who": "Aman",
+                "text": "Regal ivory or champagne slim-fit sherwani with fine tonal gold embroidery, coordinated safa and soft lavender stole accent."
+              },
+              {
+                "who": "Shruti",
+                "text": "Bridal lehenga in her chosen colour, coordinated with ivory, blush and gold details."
+              }
+            ],
+            "image": "assets/events/pheras.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  "banner": {
+    "show": true,
+    "image": "",
+    "quote": "\"We await your gracious presence\""
+  },
+  "wardrobe": {
+    "show": false,
+    "label": "Dress code",
+    "heading": "Wardrobe planner",
+    "image": "assets/wardrobe-planner.jpeg"
+  },
+  "venue": {
+    "show": true,
+    "label": "Find us here",
+    "heading": "Venue",
+    "image": "",
+    "name": "Dev Shanti Hotel and Resort",
+    "address": [],
+    "mapsUrl": "https://maps.app.goo.gl/N3TPEpzAMVZLyeXk9?g_st=ac",
+    "mapsEmbedUrl": "",
+    "mapsText": "📍 Open in Google Maps"
+  },
+  "rsvp": {
+    "show": true,
+    "label": "We’d love to know",
+    "heading": "RSVP",
+    "intro": "Your presence means the world to us. Please let us know by {deadline}.",
+    "deadline": "",
+    "mode": "whatsapp",
+    "endpoint": "",
+    "whatsapp": "",
+    "from": [
+      "Ladki wale",
+      "Ladke wale"
+    ],
+    "events": [
+      "All events 🎉",
+      "Padharo Maro Desh (Mayra / Bhaat) only",
+      "Glitz & Glam (Sangeet) only",
+      "Kesariya Rang Barse (Haldi) only",
+      "Royal Pheras only"
+    ],
+    "guests": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5+"
+    ],
+    "button": "Confirm on WhatsApp 🙏",
+    "thanks": "🌸 We’re overjoyed — see you there!",
+    "thanksBy": "Aman & Shruti",
+    "error": "Couldn’t send your reply. Please try again or message us on WhatsApp."
+  },
+  "footer": {
+    "show": true,
+    "names": "❧ Aman & Shruti ❧",
+    "blessing": "With blessing of",
+    "left": [],
+    "right": [],
+    "regards": ""
+  }
+}
