@@ -82,6 +82,7 @@ select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 1
 </main>
 <div id="msg" role="status"></div>
 <audio id="aud" preload="none"></audio>
+<script src="/assets/upgrade.js"></script>
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)},C=null,OPEN={};
@@ -120,9 +121,10 @@ var HAS={
  wardrobe:function(){return C.wardrobe&&C.wardrobe.image},
  venue:function(){var v=C.venue||{};return v.name||L(v.address).length||v.mapsUrl},
  rsvp:function(){var r=C.rsvp||{};return(r.mode==='whatsapp'&&String(r.whatsapp||'').replace(/\D/g,'').length>5)||(r.mode==='endpoint'&&r.endpoint)||r.mode==='netlify'},
+ social:function(){return C.social&&C.social.image},
  footer:function(){var f=C.footer||{};return f.names||L(f.left).length||L(f.right).length||f.regards}
 };
-var NEED={story:'add a couple photo',gallery:'add a photo',families:'add parents’ names',events:'add an event',banner:'add a banner photo',wardrobe:'add the planner image',venue:'add venue name / map',rsvp:'add WhatsApp number',footer:'add names'};
+var NEED={story:'add a couple photo',gallery:'add a photo',families:'add parents’ names',events:'add an event',banner:'add a banner photo',wardrobe:'add the planner image',venue:'add venue name / map',rsvp:'add WhatsApp number',footer:'add names',social:'add the QR image'};
 function badges(){document.querySelectorAll('[data-badge]').forEach(function(b){var id=b.getAttribute('data-badge'),h=HAS[id];if(!h){b.remove();return}
  var sh=(C[id]||{}).show!==false,on=sh&&!!h();b.className='b'+(on?'':' off');b.textContent=on?'Showing':(!sh?'Hidden (switched off)':'Hidden · '+NEED[id])})}
 
@@ -137,7 +139,7 @@ function build(){
   inp('share.title','Preview title',{h:'Empty = the page title.'})+inp('share.description','Preview text',{t:'area',h:'Empty = the default description.'})+
   '<p class="h">Chat apps remember previews for a while, so a change can take time to show for a link that was shared before. Facebook’s Sharing Debugger can refresh it.</p>');
  h+=sec('hero','Names, dates &amp; countdown','Top of the invitation. Always visible.',null,
-  inp('hero.name1','First name')+inp('hero.name2','Second name')+inp('hero.tagline','Tagline')+inp('hero.invite','Invite line')+
+  inp('hero.name1','First name')+inp('hero.name2','Second name')+inp('hero.blessing','Opening blessing')+inp('hero.full1','Groom: full name shown')+inp('hero.parents1','Groom: parents',{t:'lines'})+inp('hero.full2','Bride: full name shown')+inp('hero.parents2','Bride: parents',{t:'lines'})+inp('hero.tagline','Tagline')+inp('hero.invite','Invite line')+
   inp('hero.dates','Dates (shown at the top)',{t:'lines',ph:'28th January 2027\n29th January 2027'})+inp('hero.venue','Venue line (optional)')+
   inp('hero.countdownTo','Countdown to (India time)',{t:'dt',h:'Leave empty to hide the countdown.'})+inp('hero.image','Hero background photo (optional)',{t:'img',h:'Empty = plain maroon background.'}));
  h+=sec('story','Our story (couple photo)','Shows with a heading, quote or photo. Without a photo, a placeholder frame is shown.','story.show',
@@ -149,7 +151,7 @@ function build(){
  h+=sec('gallery','Photo gallery (sliding)','Sliding photo strip. Choose how many slides you have.',null,gb);
  var fm=function(k,t){return '<div class="sb"><b>'+t+'</b>'+inp('families.'+k+'.title','Card title')+inp('families.'+k+'.name','Name')+inp('families.'+k+'.relation','Relation (e.g. Son of)')+inp('families.'+k+'.parents','Parents',{t:'lines'})+'</div>'};
  h+=sec('families','Families','Needs at least one parents’ list to appear.','families.show',inp('families.label','Small label')+inp('families.heading','Heading')+fm('bride','Bride’s family')+fm('groom','Groom’s family'));
- var eb='<label class="ck"><input type="checkbox" data-p="events.showDress" data-t="bool"'+(get(C,'events.showDress')===true?' checked':'')+'> Show the “What to wear” outfit suggestions on each event (hidden by default)</label>'+inp('events.label','Small label')+inp('events.heading','Heading')+inp('events.dressTitle','Heading for outfit suggestions');
+ var eb='<label class="ck"><input type="checkbox" data-p="events.showDress" data-t="bool"'+(get(C,'events.showDress')===true?' checked':'')+'> Show the “What to wear” outfit suggestions on each event (hidden by default)</label>'+inp('events.label','Small label')+inp('events.heading','Heading')+inp('events.dressTitle','Heading for outfit suggestions')+inp('events.note','Message below the events',{t:'area'});
  ((C.events=C.events||{}).days=C.events.days||[]).forEach(function(d,i){var dp='events.days.'+i;
   eb+='<div class="sb"><div class="top"><b>Day '+(i+1)+'</b>'+btn('delDay',i,null,'Remove day','x')+'</div>'+chk(dp+'.show','Show this day')+inp(dp+'.date','Date heading',{ph:'Thursday, 28th January 2027'});
   (d.items=d.items||[]).forEach(function(e,j){var p=dp+'.items.'+j;
@@ -157,7 +159,7 @@ function build(){
     inp(p+'.icon','Emoji icon')+inp(p+'.title','Title')+inp(p+'.sub','Subtitle')+inp(p+'.time','Time (optional)',{ph:'e.g. 7:00 PM onwards'})+inp(p+'.theme','Dress theme')+inp(p+'.colors','Accent colours (hex, comma separated)',{t:'colors'})+inp(p+'.text','Description',{t:'area'})+
     '<label>What to wear</label>';
    (e.dress||[]).forEach(function(x,k){eb+='<div class="two" style="margin-bottom:8px"><div>'+inp(p+'.dress.'+k+'.who','Who')+'</div><div>'+inp(p+'.dress.'+k+'.text','Outfit idea',{t:'area'})+btn('delDress',i,j+'.'+k,'Remove outfit','x')+'</div></div>'});
-   eb+=btn('addDress',i,j,'＋ Add outfit line')+inp(p+'.image','Event photo',{t:'img'})+'</div>'});
+   eb+=btn('addDress',i,j,'＋ Add outfit line')+'</div>'});
   eb+=btn('addEv',i,null,'＋ Add event to this day')+'</div>'});
  eb+=btn('addDay',null,null,'＋ Add another day','sm');
  h+=sec('events','Events &amp; dress code','Each event card, with outfit ideas for the couple.','events.show',eb);
@@ -174,6 +176,7 @@ function build(){
   inp('rsvp.whatsapp','WhatsApp number',{ph:'919876543210',h:'Country code + number, digits only.'})+inp('rsvp.endpoint','Endpoint URL (only for custom endpoint)',{t:'url'})+
   inp('rsvp.from','“Joining from” choices',{t:'lines'})+inp('rsvp.events','Event choices',{t:'lines'})+inp('rsvp.guests','Guest count choices',{t:'lines'})+
   inp('rsvp.button','Button text')+inp('rsvp.thanks','Thank-you message')+inp('rsvp.thanksBy','Thank-you signature')+inp('rsvp.error','Error message'));
+ h+=sec('social','Instagram QR','QR code with a short line above the footer.','social.show',inp('social.text','Text')+inp('social.image','QR image',{t:'img'})+inp('social.url','Profile link',{t:'url'}));
  h+=sec('footer','Footer &amp; blessings','Closing block. Blessing columns appear only when filled.','footer.show',
   inp('footer.names','Names')+inp('footer.blessing','Blessing heading')+inp('footer.left','Left column',{t:'lines'})+inp('footer.right','Right column',{t:'lines'})+inp('footer.regards','Regards / awaiting eyes',{t:'area'}));
  h+='<details class="card" data-id="music"'+(OPEN.music?' open':'')+'><summary><span>Music</span></summary><p class="h" style="margin-top:6px">Direct link to an MP3/M4A/OGG, or a file in the site folder (e.g. song.mp4). Empty = soft built-in instrumental.</p>'+
@@ -255,7 +258,7 @@ addEventListener('beforeunload',function(e){if(dirty||saving){e.preventDefault()
 (function init(){
  var saved='';try{saved=sessionStorage.getItem('as_pw')||localStorage.getItem('as_pw')||'';if(localStorage.getItem('as_pw'))$('#remember').checked=true}catch(e){}
  /* load what is live now; config.json is only the starting point before the first save */
- fetch('/api/config',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})
+ fetch('/api/config',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(asUpgradeLive)
  .catch(function(){return fetch('config.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()})})
  .then(function(j){C=j;build();LIVE=true;if(saved)unlock(saved,true)})
  .catch(function(){msg('Could not load the invitation settings. Open this page from your website (not as a local file).','bad')});
