@@ -8,29 +8,29 @@
     "description": ""
   },
   "theme": {
-    "rust": "#c1121f",
-    "gold": "#f2a900",
-    "sage": "#d81b60"
+    "rust": "#A0522D",
+    "gold": "#C9963A",
+    "sage": "#6B8F5E"
   },
   "music": {
-    "src": "song.mp4",
-    "volume": 0.6
+    "src": "assets/song.mp3",
+    "volume": 0.72,
+    "start": 47
   },
   "effects": {
     "petals": {
-      "marigold": 26,
-      "jasmine": 16
+      "marigold": 22,
+      "jasmine": 0
     },
     "trail": {
       "enabled": true,
       "colors": [
-        "#f6b21e",
-        "#e8721c",
-        "#fbd25a",
-        "#e0607e",
-        "#ffffff"
+        "#C8907A",
+        "#E2B554",
+        "#FBF6EE",
+        "#C1714A"
       ],
-      "size": 26,
+      "size": 18,
       "spacing": 30
     }
   },
@@ -49,8 +49,19 @@
       "29th January 2027"
     ],
     "venue": "Dev Shanti Hotel and Resort",
-    "countdownTo": "2027-01-28T00:00:00+05:30",
-    "scroll": "Scroll to explore ↓"
+    "countdownTo": "2027-01-28T11:00:00+05:30",
+    "scroll": "Scroll to explore ↓",
+    "full1": "CA Aman Patwari",
+    "parents1": [
+      "S/o Shri Shambhu Patwari",
+      "& Smt. Kiran Patwari"
+    ],
+    "full2": "CA Shruti Singhania",
+    "parents2": [
+      "D/o Late Shri Santosh Singhania",
+      "& Smt. Meena Singhania"
+    ],
+    "blessing": "ॐ श्री गणेशाय नमः"
   },
   "story": {
     "show": true,
@@ -70,7 +81,7 @@
     }
   },
   "families": {
-    "show": true,
+    "show": false,
     "label": "With love & blessings",
     "heading": "Our Families",
     "bride": {
@@ -102,7 +113,7 @@
             "icon": "🪔",
             "title": "Padharo Maro Desh",
             "sub": "Mayra / Bhaat",
-            "time": "",
+            "time": "11 AM onwards",
             "theme": "Rajasthani Royal · Pink & Pastel",
             "colors": [
               "#f4a6c0",
@@ -126,7 +137,7 @@
             "icon": "🎶",
             "title": "Glitz & Glam",
             "sub": "Sangeet",
-            "time": "Night",
+            "time": "7 PM onwards",
             "theme": "Bollywood Glam · Jewel Tones & Metallics",
             "colors": [
               "#2a3b7a",
@@ -155,8 +166,8 @@
             "show": true,
             "icon": "🌼",
             "title": "Kesariya Rang Barse",
-            "sub": "Haldi Carnival",
-            "time": "Daytime",
+            "sub": "Haldi Carnival followed by Pool Party",
+            "time": "11 AM onwards",
             "theme": "Outdoor Carnival & Pool Party · Pastel Hues",
             "colors": [
               "#ffd45c",
@@ -179,8 +190,8 @@
             "show": true,
             "icon": "🔥",
             "title": "Royal Pheras",
-            "sub": "Forever Begins",
-            "time": "Midnight",
+            "sub": "Wedding",
+            "time": "8 PM onwards",
             "theme": "Ivory, Pastel Pink & Warm Gold",
             "colors": [
               "#f2b8c6",
@@ -201,7 +212,8 @@
           }
         ]
       }
-    ]
+    ],
+    "note": "We would love to invite you and your family to join us on our special day and shower us with your blessings."
   },
   "banner": {
     "show": true,
@@ -264,5 +276,12 @@
     "left": [],
     "right": [],
     "regards": ""
+  },
+  "rev": 2,
+  "social": {
+    "show": true,
+    "text": "Stay tuned for more updates",
+    "image": "assets/insta-qr.png",
+    "url": "https://www.instagram.com/the.shruman.story/"
   }
 }
