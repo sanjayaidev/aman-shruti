@@ -51,12 +51,12 @@
     "venue": "Dev Shanti Hotel and Resort",
     "countdownTo": "2027-01-28T11:00:00+05:30",
     "scroll": "Scroll to explore ↓",
-    "full1": "CA Aman Patwari",
+    "full1": "Aman",
     "parents1": [
       "S/o Shri Shambhu Patwari",
       "& Smt. Kiran Patwari"
     ],
-    "full2": "CA Shruti Singhania",
+    "full2": "Shruti",
     "parents2": [
       "D/o Late Shri Santosh Singhania",
       "& Smt. Meena Singhania"
@@ -277,7 +277,7 @@
     "right": [],
     "regards": ""
   },
-  "rev": 2,
+  "rev": 3,
   "social": {
     "show": true,
     "text": "Stay tuned for more updates",

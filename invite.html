@@ -58,6 +58,7 @@ h2{font-size:clamp(30px,8vw,42px);margin:6px 0 28px;line-height:1.15}
 .tw{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:6px}
 .inv{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--muted);margin-bottom:8px}
 .pname{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(31px,9vw,44px);line-height:1.1;color:var(--brown);margin:0}
+.pname.groom,.pname.bride{font-size:clamp(46px,13vw,62px)}.pname.groom{color:#4F6B45}.pname.bride{color:#A23B5A}
 .rel{font-family:'Cormorant Garamond',serif;font-size:17px;line-height:1.35;color:var(--muted);margin:4px 0 0}
 .amp{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:28px;line-height:1.2;color:var(--rose);margin:2px 0}
 .dates{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;color:var(--rust);margin-top:12px}
@@ -92,16 +93,17 @@ h2{font-size:clamp(30px,8vw,42px);margin:6px 0 28px;line-height:1.15}
 .ev .x{display:none;font-size:13px;margin-top:8px;color:#5A3E2B}
 @media(min-width:600px){.ev .x{display:block}}
 @media(max-width:599px){
-.egrid{grid-template-columns:1fr;gap:8px}
-.ev{display:grid;grid-template-columns:44px 1fr;column-gap:8px;align-content:start;text-align:left;padding:11px 12px 9px 8px;border-radius:12px}
-.ev>*{grid-column:2}
-.ev .ic{grid-column:1;grid-row:1/span 5;align-self:center;justify-self:center}
-.ev h3{margin:0;font-size:20px}
-.ev .sub{margin:0}
-.ev .tm{margin:1px 0}
-.theme{display:flex;align-items:center;gap:6px}
+.events .wrap{padding:0 20px}
+.egrid{grid-template-columns:1fr;gap:20px}
+.ev{text-align:left;padding:30px 26px 26px}
+.ev .ic{font-size:40px;margin-bottom:12px}
+.ev h3{font-weight:400;font-size:30px;margin:0 0 6px}
+.ev .sub{font-size:14px;margin-bottom:8px}
+.ev .d{font-size:14px;letter-spacing:.06em}
+.ev .tm{font-size:14px;font-weight:400;color:var(--muted);margin:4px 0 0}
+.ev .x{display:block;font-size:15px;line-height:1.7;margin-top:14px}
+.theme{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:11px}
 .theme span{margin:0;flex:none}
-.dress{grid-column:1/-1}
 }
 .dress{font-size:11px;text-align:left;margin-top:8px;border-top:1px dashed var(--dust);padding-top:6px}.dress h4{margin:0}
 .note{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;line-height:1.45;color:var(--rust);margin:18px auto 0;max-width:480px}
@@ -198,9 +200,9 @@ function render(C){
  /* every section below is empty (and therefore hidden) until it has real details and its Show switch is on */
  var cdT=new Date(H.countdownTo).getTime(),cd=T(H.countdownTo)&&!isNaN(cdT),dts=lines(H.dates);
  var par=function(a){return lines(a).map(esc).join('<br>')};
- var person=function(full,short,rel){return'<h1 class="pname">'+esc(T(full)||short)+'</h1>'+(lines(rel).length?'<p class="rel">'+par(rel)+'</p>':'')};
+ var person=function(full,short,rel,cls){return'<h1 class="pname '+cls+'">'+esc(T(full)||short)+'</h1>'+(lines(rel).length?'<p class="rel">'+par(rel)+'</p>':'')};
  var hero='<header class="hero"><div class="card">'+(T(H.blessing)?'<div class="om">'+esc(H.blessing)+'</div>':'')+(T(H.tagline)?'<div class="tw">'+esc(H.tagline)+'</div>':'')+(T(H.invite)?'<div class="inv">'+esc(H.invite)+'</div>':'')+
-  person(H.full1,H.name1,H.parents1)+'<div class="amp">&amp;</div>'+person(H.full2,H.name2,H.parents2)+
+  person(H.full1,H.name1,H.parents1,'groom')+'<div class="amp">&amp;</div>'+person(H.full2,H.name2,H.parents2,'bride')+
   (dts.length?'<div class="dates">'+dts.map(esc).join(' <i>✦</i> ')+'</div>':'')+(T(H.venue)?'<div class="ven">'+esc(H.venue)+'</div>':'')+
   (cd?'<div class="count" aria-label="Countdown"><div><b id="d">--</b><span>Days</span></div><div><b id="h">--</b><span>Hours</span></div><div><b id="m">--</b><span>Mins</span></div><div><b id="s">--</b><span>Secs</span></div></div>':'')+
   '<a class="scroll" href="#story">'+esc(H.scroll||'Scroll to explore ↓')+'</a></div></header>';
