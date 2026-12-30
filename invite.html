@@ -311,7 +311,7 @@ function setup(C){
   ac.resume();master.gain.cancelScheduledValues(ac.currentTime);master.gain.linearRampToValueAtTime(vol,ac.currentTime+2.5);
   var step=0,idx=2;(function sched(){var t=ac.currentTime+.05,r=Math.random();idx=Math.max(0,Math.min(scale.length-1,idx+(r<.4?1:r<.8?-1:r<.9?2:-2)));
    note(scale[idx],t,2.2,.16);if(step%4===0)note(scale[0]/2,t,3,.12);step++;timer=setTimeout(sched,step%3?520:900)})()}
- function start(){if(M.src){audio=audio||Object.assign(new Audio(M.src),{loop:true,volume:vol});audio.play().catch(function(){})}else synth();playing=true;btn.className='on'}
+ function start(){if(M.src){if(!audio){var at=+M.start||0;audio=Object.assign(new Audio(M.src),{loop:!at,volume:vol});if(at){audio.addEventListener('loadedmetadata',function(){if(audio.duration>at)audio.currentTime=at},{once:true});audio.addEventListener('ended',function(){audio.currentTime=audio.duration>at?at:0;audio.play().catch(function(){})})}}audio.play().catch(function(){})}else synth();playing=true;btn.className='on'}
  function stop(){if(M.src){audio&&audio.pause()}else{clearTimeout(timer);if(ac){master.gain.cancelScheduledValues(ac.currentTime);master.gain.linearRampToValueAtTime(0,ac.currentTime+.8)}}playing=false;btn.className='off'}
  btn.onclick=function(){playing?stop():start()};
 

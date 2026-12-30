@@ -180,7 +180,7 @@ function build(){
  h+=sec('footer','Footer &amp; blessings','Closing block. Blessing columns appear only when filled.','footer.show',
   inp('footer.names','Names')+inp('footer.blessing','Blessing heading')+inp('footer.left','Left column',{t:'lines'})+inp('footer.right','Right column',{t:'lines'})+inp('footer.regards','Regards / awaiting eyes',{t:'area'}));
  h+='<details class="card" data-id="music"'+(OPEN.music?' open':'')+'><summary><span>Music</span></summary><p class="h" style="margin-top:6px">Direct link to an MP3/M4A/OGG, or a file in the site folder (e.g. song.mp4). Empty = soft built-in instrumental.</p>'+
-  inp('music.src','Music file or link',{t:'url'})+'<label for="vol">Volume: <span id="volv">'+Math.round(((C.music||{}).volume==null?.6:C.music.volume)*100)+'</span>%</label><input id="vol" type="range" min="0" max="100" value="'+Math.round(((C.music||{}).volume==null?.6:C.music.volume)*100)+'">'+
+  inp('music.src','Music file or link')+inp('music.start','Start at (seconds)',{h:'47 = start from 0:47. Empty = from the beginning.'})+'<label for="vol">Volume: <span id="volv">'+Math.round(((C.music||{}).volume==null?.6:C.music.volume)*100)+'</span>%</label><input id="vol" type="range" min="0" max="100" value="'+Math.round(((C.music||{}).volume==null?.6:C.music.volume)*100)+'">'+
   '<div class="btns"><button class="alt" id="tPlay" type="button">▶ Test music</button><button class="alt" id="tStop" type="button">■ Stop</button></div></details>';
  $('#form').innerHTML=h;sync();badges();
 }

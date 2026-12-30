@@ -13,8 +13,9 @@
     "sage": "#6B8F5E"
   },
   "music": {
-    "src": "song.mp4",
-    "volume": 0.6
+    "src": "assets/song.mp3",
+    "volume": 0.72,
+    "start": 47
   },
   "effects": {
     "petals": {

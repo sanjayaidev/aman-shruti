@@ -12,6 +12,7 @@ g.asUpgrade=function(live,base){
  var by={};base.events.days.forEach(function(d){d.items.forEach(function(e){by[e.title]=e})});
  (c.events.days||[]).forEach(function(d){(d.items||[]).forEach(function(e){var b=by[e.title];if(b){e.sub=b.sub;e.time=b.time}})});
  c.social=c.social||base.social;
+ c.music=base.music;
  return c};
 g.asUpgradeLive=function(live){
  return fetch('/config.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(b){return g.asUpgrade(live,b)}).catch(function(){return live})};
