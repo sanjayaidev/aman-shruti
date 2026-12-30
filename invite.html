@@ -91,6 +91,18 @@ h2{font-size:clamp(30px,8vw,42px);margin:6px 0 28px;line-height:1.15}
 .theme i+i{margin-left:-3px}
 .ev .x{display:none;font-size:13px;margin-top:8px;color:#5A3E2B}
 @media(min-width:600px){.ev .x{display:block}}
+@media(max-width:599px){
+.egrid{grid-template-columns:1fr;gap:8px}
+.ev{display:grid;grid-template-columns:44px 1fr;column-gap:8px;align-content:start;text-align:left;padding:11px 12px 9px 8px;border-radius:12px}
+.ev>*{grid-column:2}
+.ev .ic{grid-column:1;grid-row:1/span 5;align-self:center;justify-self:center}
+.ev h3{margin:0;font-size:20px}
+.ev .sub{margin:0}
+.ev .tm{margin:1px 0}
+.theme{display:flex;align-items:center;gap:6px}
+.theme span{margin:0;flex:none}
+.dress{grid-column:1/-1}
+}
 .dress{font-size:11px;text-align:left;margin-top:8px;border-top:1px dashed var(--dust);padding-top:6px}.dress h4{margin:0}
 .note{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;line-height:1.45;color:var(--rust);margin:18px auto 0;max-width:480px}
 
